@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANTI-TERROR Login Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', monospace;
+        }
+        
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.9)), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23161a1d"/><path d="M0 0L100 100" stroke="%23000" stroke-width="1"/><path d="M100 0L0 100" stroke="%23000" stroke-width="1"/></svg>');
+            background-size: cover;
+            color: #00ff41;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+        
+        .login-container {
+            background-color: rgba(13, 20, 15, 0.95);
+            border: 2px solid #00ff41;
+            border-radius: 5px;
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.3),
+                        inset 0 0 20px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 450px;
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .login-header {
+            background: linear-gradient(to right, #0d1e13, #1c2f21, #0d1e13);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #00ff41;
+            position: relative;
+        }
+        
+        .login-header h1 {
+            font-weight: 700;
+            font-size: 28px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px #00ff41;
+            color: #fff;
+        }
+        
+        .login-header::before, .login-header::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            width: 20px;
+            height: 10px;
+            background-color: #00ff41;
+        }
+        
+        .login-header::before {
+            left: 30px;
+        }
+        
+        .login-header::after {
+            right: 30px;
+        }
+        
+        .login-form {
+            padding: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #00ff41;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1.5px;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 14px 15px;
+            background-color: rgba(0, 0, 0, 0.5);
+            border: 1px solid #2d5e3d;
+            border-radius: 3px;
+            font-size: 16px;
+            color: #00ff41;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+        }
+        
+        .form-input:focus {
+            border-color: #00ff41;
+            outline: none;
+            box-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+        }
+        
+        .form-input::placeholder {
+            color: #2d5e3d;
+            letter-spacing: 1px;
+        }
+        
+        .login-timer {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 15px;
+            border: 1px solid #00ff41;
+            border-radius: 3px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .login-timer p {
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #fff;
+        }
+        
+        .timer-display {
+            font-size: 24px;
+            font-weight: bold;
+            color: #00ff41;
+            text-shadow: 0 0 5px rgba(0, 255, 65, 0.7);
+        }
+        
+        .submit-btn {
+            background: linear-gradient(to bottom, #1c2f21, #0d1e13);
+            color: #00ff41;
+            border: 1px solid #00ff41;
+            padding: 14px;
+            width: 100%;
+            border-radius: 3px;
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 0 10px rgba(0, 255, 65, 0.2);
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(to bottom, #0d1e13, #1c2f21);
+            box-shadow: 0 0 15px rgba(0, 255, 65, 0.4);
+            text-shadow: 0 0 8px rgba(0, 255, 65, 0.8);
+        }
+        
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .security-notice {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: rgba(0, 0, 0, 0.5);
+            border: 1px solid #ff3c00;
+            border-radius: 3px;
+            text-align: center;
+        }
+        
+        .security-notice p {
+            font-size: 12px;
+            color: #ff3c00;
+            line-height: 1.4;
+        }
+        
+        .access-indicator {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 10px;
+            height: 10px;
+            background-color: #00ff41;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #00ff41;
+        }
+        
+        .scan-line {
+            position: absolute;
+            height: 2px;
+            width: 100%;
+            background: linear-gradient(to right, transparent, #00ff41, transparent);
+            top: 0;
+            animation: scan 3s linear infinite;
+            opacity: 0.7;
+        }
+        
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+        
+        .attempts-counter {
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #ff3c00;
+        }
+        
+        .encryption-indicator {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 12px;
+            color: #00ff41;
+        }
+        
+        @media (max-width: 480px) {
+            .login-container {
+                max-width: 100%;
+            }
+            
+            .login-form {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="scan-line"></div>
+        <div class="access-indicator"></div>
+        
+        <div class="login-header">
+            <h1>ANTI-TERROR</h1>
+        </div>
+        
+        <form class="login-form" id="loginForm">
+            <div class="attempts-counter" id="attemptsCounter">
+                ACCESS ATTEMPTS: 0/3
+            </div>
+            
+            <div class="form-group">
+                <label for="agentId">Agent ID</label>
+                <input type="text" id="agentId" class="form-input" placeholder="Enter your agent identification" required autocomplete="off">
+            </div>
+            
+            <div class="form-group">
+                <label for="passcode">Passcode</label>
+                <input type="password" id="passcode" class="form-input" placeholder="Enter your secure passcode" required autocomplete="off">
+            </div>
+            
+            <div class="login-timer">
+                <p>SECURE LOGIN WINDOW</p>
+                <div class="timer-display" id="timer">00:30</div>
+            </div>
+            
+            <button type="submit" class="submit-btn" id="loginBtn">Access Secure System</button>
+            
+            <div class="encryption-indicator">
+                <p>256-bit ENCRYPTION: ACTIVE</p>
+            </div>
+            
+            <div class="security-notice">
+                <p>WARNING: Unauthorized access is prohibited and will be prosecuted. All access attempts are logged and monitored.</p>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Set timer to 30 seconds
+        let timeLeft = 10;
+        const timerDisplay = document.getElementById('timer');
+        const loginBtn = document.getElementById('loginBtn');
+        const attemptsCounter = document.getElementById('attemptsCounter');
+        let attempts = 0;
+        let maxAttempts = 3;
+        
+        // Login timer countdown
+        function updateTimer() {
+            const seconds = timeLeft;
+            timerDisplay.textContent = `00:${seconds.toString().padStart(2, '0')}`;
+            
+            if (timeLeft > 0) {
+                timeLeft--;
+                setTimeout(updateTimer, 1000);
+            } else {
+                timerDisplay.innerHTML = '<span style="color: #ff3c00;">EXPIRED</span>';
+                document.getElementById('loginForm').style.opacity = '0.5';
+                const inputs = document.querySelectorAll('input');
+                inputs.forEach(input => input.disabled = true);
+                loginBtn.disabled = true;
+                
+                // Log the event
+                console.log('Login window expired');
+            }
+        }
+        
+        // Start the timer when page loads
+        updateTimer();
+        
+        // Form validation
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const agentId = document.getElementById('agentId').value;
+            const passcode = document.getElementById('passcode').value;
+            
+            if (!agentId || !passcode) {
+                showMessage('Agent ID and Passcode are required for system access.', 'error');
+                return;
+            }
+            
+            // Increment attempts
+            attempts++;
+            attemptsCounter.textContent = `ACCESS ATTEMPTS: ${attempts}/${maxAttempts}`;
+            
+            // Check if max attempts reached
+            if (attempts >= maxAttempts) {
+                showMessage('Maximum login attempts exceeded. System locked.', 'error');
+                const inputs = document.querySelectorAll('input');
+                inputs.forEach(input => input.disabled = true);
+                loginBtn.disabled = true;
+                return;
+            }
+            
+            // In a real application, you would send this data to your server
+            console.log('Secure access attempt with:', { agentId });
+            showMessage('Authentication sequence initiated. Connecting to secure server...', 'success');
+            
+            // Simulate server connection with encryption
+            simulateSecureConnection(agentId, passcode);
+        });
+        
+        // Simulate secure connection
+        function simulateSecureConnection(agentId, passcode) {
+            // Show encryption in progress
+            const encryptionIndicator = document.querySelector('.encryption-indicator p');
+            const originalText = encryptionIndicator.textContent;
+            
+            let dots = '';
+            const encryptionInterval = setInterval(() => {
+                dots = dots.length < 3 ? dots + '.' : '';
+                encryptionIndicator.textContent = `256-bit ENCRYPTION: ACTIVE${dots}`;
+            }, 500);
+            
+            // Simulate server response after delay
+            setTimeout(() => {
+                clearInterval(encryptionInterval);
+                encryptionIndicator.textContent = originalText;
+                
+                // For demo purposes, accept any non-empty credentials
+                if (agentId && passcode) {
+                    showMessage('Access granted. Welcome, Agent ' + agentId + '.', 'success');
+                } else {
+                    showMessage('Invalid credentials. Please try again.', 'error');
+                }
+            }, 2000);
+        }
+        
+        // Show message to user
+        function showMessage(message, type) {
+            // Create message element if it doesn't exist
+            let messageEl = document.getElementById('loginMessage');
+            if (!messageEl) {
+                messageEl = document.createElement('div');
+                messageEl.id = 'loginMessage';
+                messageEl.style.marginTop = '15px';
+                messageEl.style.padding = '10px';
+                messageEl.style.textAlign = 'center';
+                messageEl.style.fontSize = '14px';
+                document.getElementById('loginForm').appendChild(messageEl);
+            }
+            
+            // Set message and style
+            messageEl.textContent = message;
+            messageEl.style.color = type === 'error' ? '#ff3c00' : '#00ff41';
+            messageEl.style.fontWeight = 'bold';
+            
+            // Remove message after 3 seconds
+            setTimeout(() => {
+                messageEl.textContent = '';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
